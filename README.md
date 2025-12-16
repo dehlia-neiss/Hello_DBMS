@@ -1,221 +1,173 @@
-# Hello veille – Plan détaillé & lexique
+# Hello veille – Données, SGBD et SQL
 
 ## 1. Introduction – La donnée partout
 
-Objectif : expliquer que la donnée est partout et qu’elle alimente les systèmes informatiques modernes.
-
-Idées de métaphores :
-- Comparer la donnée à des **grains de sable** qui, mis ensemble, permettent de construire un **château** (les systèmes d’information).
-- Comparer la donnée au **pétrole brut** qui doit être **raffiné** pour devenir de l’information utile. [file:1]
+Dans le monde numérique actuel, presque tout ce que nous faisons produit de la donnée : un like sur un réseau social, un paiement par carte, une photo envoyée, une position GPS enregistrée, etc. On peut imaginer ces données comme des milliards de petits grains de sable qui, mis ensemble, permettent de construire de grands châteaux : les systèmes d’information des entreprises ou des services publics. Comme le pétrole brut, ces données doivent être collectées, rangées et “raffinées” pour devenir une information utile pour décider, piloter une activité ou entraîner des modèles d’intelligence artificielle.
 
 ---
 
-## 2. A. Qu’est-ce qu’une donnée ?
+## 2. A. Qu’est-ce qu’une donnée ? Sous quelles formes ?
 
-Métaphores :
-- Une donnée = une **case sur une fiche papier** ou un **post-it** : « Prénom : Alice », « Âge : 22 ».
-- Une donnée seule est comme un **mot isolé** ; une information, c’est la **phrase complète**. [file:1]
+Une donnée est un fait brut, non interprété, qui décrit un élément du monde réel : un chiffre, un mot, une date, une coordonnée GPS, une image, un son, etc. Par exemple, « 22 », « rouge », « 13/12/2025 », « Paris » sont des données qui, seules, ne racontent pas encore toute l’histoire mais servent de briques de base. On peut comparer une donnée à un mot isolé : ce n’est que lorsque l’on assemble plusieurs mots dans une phrase que l’on obtient une information complète et compréhensible.
 
-Points à couvrir :
-- Définition simple : un fait brut, non interprété (ex : « 22 », « rouge », « 13/12/2025 »). [file:1]  
-- Formes possibles :
-  - Texte (un nom), nombre (un prix), date, image, son, géolocalisation, etc.
-  - Structurée (tableau Excel), semi-structurée (JSON, e‑mail), non structurée (photo, vidéo).
+Les données peuvent prendre plusieurs formes. Les données **structurées** sont rangées dans des tableaux bien définis, comme un fichier Excel avec des colonnes “Nom”, “Prénom”, “Âge”. Les données **semi‑structurées** ont une organisation flexible, par exemple un document JSON ou un e‑mail avec des champs mais aussi du texte libre. Les données **non structurées** ne suivent pas de structure rigide : photos, vidéos, fichiers audio, documents scannés, etc. Une base de données moderne doit souvent gérer ces différents types à la fois.
 
 ---
 
-## 3. B. Qualité des données
+## 3. B. Qualité des données : quand les “ingrédients” comptent
 
-Métaphore principale :
-- La donnée comme **ingrédient en cuisine** : si l’ingrédient est périmé ou mal étiqueté, le plat final sera mauvais.
+Avoir beaucoup de données ne suffit pas : encore faut‑il que ces données soient de bonne qualité. On peut comparer les données aux ingrédients d’une recette de cuisine : si la farine est périmée ou si le sucre est confondu avec du sel, le gâteau sera raté, même si la recette est bonne. De la même façon, une décision basée sur des données erronées, incomplètes ou anciennes risque d’être mauvaise, même si les outils d’analyse sont performants.
 
-Critères à expliquer (avec images du quotidien) :
-- **Exactitude** : « est-ce vrai ? » → ex : orthographe correcte du nom sur une carte d’identité.
-- **Complétude** : « rien ne manque ? » → formulaire plein vs cases vides.
-- **Cohérence** : les infos ne se contredisent pas (âge cohérent avec la date de naissance).
-- **Actualité** (fraîcheur) : numéro de téléphone encore valide.
-- **Unicité** : pas de doublons, comme éviter d’avoir la même personne deux fois dans un carnet d’adresses.
+Plusieurs critères permettent de mesurer la qualité des données :  
+- **Exactitude** : la donnée reflète‑t‑elle correctement la réalité ? Par exemple, le nom est‑il bien orthographié, le montant est‑il correct, l’adresse existe‑t‑elle vraiment.  
+- **Complétude** : ne manque‑t‑il pas des informations importantes ? Un formulaire client avec le nom mais sans adresse ni contact est incomplet.  
+- **Cohérence** : les données ne se contredisent pas entre elles, par exemple une date de naissance cohérente avec l’âge affiché.  
+- **Actualité (fraîcheur)** : les données sont‑elles à jour ? Un ancien numéro de téléphone ou une ancienne adresse e‑mail peuvent rendre une base inutile.  
+- **Unicité** : chaque entité réelle ne doit apparaître qu’une seule fois, comme éviter d’avoir le même client dupliqué plusieurs fois dans un carnet d’adresses.  
+
+Investir dans la qualité des données (nettoyage, déduplication, mise à jour) est essentiel pour que les systèmes de gestion de bases de données apportent une vraie valeur aux organisations. 
 
 ---
 
-## 4. C. Data Lake, Data Warehouse, Lakehouse
+## 4. C. Data Lake, Data Warehouse et Lakehouse
 
-Métaphore centrale : **eau et entrepôt**. [file:1]
+### 4.1 Data Lake : le “grand lac de données brutes”
 
-### Data Lake
+Un **Data Lake** est un espace de stockage où l’on verse les données “telles quelles”, dans leur format d’origine et sans forcément les ranger immédiatement. On peut le comparer à un grand lac dans lequel se jettent de nombreuses rivières : bases de données, fichiers logs, images, capteurs, réseaux sociaux, etc. L’eau peut être claire ou boueuse, froide ou chaude : de même, le Data Lake contient des données structurées, semi‑structurées et non structurées, provenant de sources très variées.
 
-- Métaphore : un **grand lac** où l’on verse toute l’eau telle quelle (eaux propres, boueuses, froide, chaude).
-- Données brutes, de tous formats, peu ou pas structurées.
-- Utilisé pour l’exploration, le machine learning, par les data scientists.
+Ce type de stockage est particulièrement utile pour les data scientists et les analystes qui ont besoin d’explorer de grands volumes de données, de tester des modèles de Machine Learning ou de conserver l’historique complet sans filtrage préalable. L’inconvénient est qu’un Data Lake mal gouverné peut se transformer en “Data Swamp” (marécage de données) difficile à exploiter.
 
-### Data Warehouse
+### 4.2 Data Warehouse : l’entrepôt bien rangé
 
-- Métaphore : un **entrepôt bien rangé** avec des **rayons** et des **boîtes étiquetées**.
-- Données structurées, nettoyées, prêtes pour le reporting.
-- Utilisé pour les tableaux de bord, les décisions de gestion. [file:1]
+Un **Data Warehouse** (entrepôt de données) est un système où les données sont nettoyées, transformées et organisées dans des tables structurées, pensées pour l’analyse et le reporting. On peut le comparer à un grand entrepôt avec des rayons et des boîtes étiquetées : chaque produit (donnée) est rangé à sa place, avec une étiquette claire, ce qui facilite l’accès rapide à l’information.
 
-### Lakehouse
+Les Data Warehouses sont très utilisés pour créer des tableaux de bord (par exemple les ventes par mois ou la performance par région) et pour aider les décideurs à avoir une vision consolidée de l’entreprise. Ils appliquent souvent des règles strictes de qualité, d’historisation et de sécurité, au prix d’une flexibilité un peu moindre que dans un Data Lake.
 
-- Métaphore : **un lac avec un quai et des rayonnages** intégrés.
-- Combine stockage brut de type Data Lake et zones structurées de type Data Warehouse sur la même plateforme.
+### 4.3 Lakehouse : le meilleur des deux mondes
 
-Idées de schémas à dessiner :
-- Schéma 1 : un lac avec des rivières (sources de données) qui arrivent.
-- Schéma 2 : un entrepôt avec des étagères (tables, sujets métiers).
-- Schéma 3 : un lac + entrepôt sur la même image pour illustrer le Lakehouse.
+Le concept de **Lakehouse** combine les avantages du Data Lake et du Data Warehouse dans une même plateforme. On peut l’imaginer comme un lac au bord duquel on a construit un entrepôt avec un quai bien organisé : les données brutes arrivent dans le lac, mais certaines zones sont structurées et optimisées pour l’analyse, comme dans un entrepôt de données.
 
+Concrètement, un Lakehouse permet de stocker des données de tous types au format “Data Lake”, tout en fournissant une couche de tables organisées, de schémas et de performances suffisantes pour le reporting et le SQL analytique. Cela évite parfois de dupliquer les données entre un lac et un entrepôt séparés, et simplifie l’architecture globale.
 ---
 
 ## 5. D. Systèmes de gestion de bases de données (SGBD)
 
-Métaphore principale : **le bibliothécaire + la bibliothèque**. [file:1]
+Un **Système de Gestion de Bases de Données (SGBD)** est un logiciel qui sert d’intermédiaire entre les programmes et les données stockées.On peut comparer un SGBD à un **bibliothécaire** dans une grande bibliothèque : la base de données est la bibliothèque (les étagères et les livres), et le SGBD est la personne (ou le logiciel) qui sait où chaque livre est rangé, qui enregistre les prêts, qui ajoute de nouveaux livres et qui en retire.  
 
-- Une base de données = la **bibliothèque** (les livres sont les données).
-- Le SGBD = le **logiciel-bibliothécaire** qui :
-  - Range les livres (INSERT).
-  - Retrouve un livre (SELECT).
-  - Met à jour un livre (UPDATE).
-  - Retire un livre (DELETE).
-
-Points à présenter :
-- Définition d’un SGBD.
-- Exemples de SGBD : MySQL, PostgreSQL, Oracle, SQL Server, SQLite, MongoDB, etc. [file:1]
-- Intérêts : sécurité, performance, gestion de plusieurs utilisateurs en même temps.
+Concrètement, un SGBD permet de **créer** les structures (tables), **ajouter** des données (INSERT), **les lire** (SELECT), **les modifier** (UPDATE) ou **les supprimer** (DELETE), tout en garantissant la sécurité, la cohérence et les performances, même quand plusieurs utilisateurs accèdent en même temps à la base. Parmi les SGBD relationnels les plus connus, on trouve MySQL, PostgreSQL, Oracle, SQL Server ou SQLite. Certains SGBD gèrent aussi des bases non relationnelles, comme MongoDB pour les documents, illustrant la diversité des besoins selon les applications.
 
 ---
 
 ## 6. E. Base relationnelle vs base non relationnelle
 
-Métaphore : **carnet d’adresses relationnel vs boîte à documents variés**.
+### 6.1 Base de données relationnelle
 
-### Base de données relationnelle
+Une **base de données relationnelle** organise les données dans des tables (lignes/colonnes) reliées entre elles par des clés.On peut la voir comme un ensemble de feuilles Excel reliées par une même colonne : par exemple, une table `Clients` et une table `Commandes` reliées par un identifiant client. Ce modèle est très adapté quand la structure est bien définie et qu’il faut garantir l’intégrité des liens (par exemple pour la gestion de factures, de réservations, de stocks, etc.).  
 
-- Tables liées par des relations, comme plusieurs **tableaux Excel reliés par une colonne commune**.
-- Structure stricte : colonnes définies, types de données, contraintes.
-- Exemples d’applications : facturation, gestion d’élèves, back‑office e‑commerce.
-- Exemples de SGBD : MySQL, PostgreSQL, SQL Server.
+Les SGBD relationnels (MySQL, PostgreSQL, SQL Server, Oracle, SQLite…) utilisent le langage SQL pour interroger et manipuler ces tables. Ils sont très utilisés dans les applications de gestion (sites e‑commerce, systèmes bancaires, ERP, CRM, etc.), où la cohérence des données est cruciale.
 
-### Base de données non relationnelle (NoSQL)
+### 6.2 Base de données non relationnelle (NoSQL)
 
-- Stockage plus flexible : documents (JSON), colonnes, graphes, clé‑valeur.
-- Métaphore : **un gros classeur avec des pochettes** où chaque fiche peut avoir des champs différents.
-- Utilisation typique : gros volumes, données très variées, forte évolutivité (réseaux sociaux, logs, IoT).
-- Exemples : MongoDB (documents), Redis (clé‑valeur), Neo4j (graphes).
+Une **base de données non relationnelle** (souvent appelée NoSQL) ne suit pas le modèle strict des tables reliées par des clés étrangères. Elle peut stocker les données sous forme de documents JSON, de paires clé‑valeur, de colonnes larges ou de graphes. On peut la comparer à un **gros classeur de pochettes** où chaque fiche peut avoir des champs différents, ce qui donne beaucoup de flexibilité.  
+
+Ce type de base est utile quand la structure des données change souvent, quand on doit gérer de très gros volumes ou de très fortes charges (réseaux sociaux, logs, IoT, systèmes de recommandation, etc.). Des exemples sont MongoDB (documents), Cassandra (colonnes), Redis (clé‑valeur), Neo4j (graphes). La contrepartie est que les contraintes de cohérence sont parfois plus souples que dans le monde relationnel.
 
 ---
 
 ## 7. F. Clé primaire et clé étrangère
 
-Métaphore : **carte d’identité et numéro sur un colis**.
+Dans une base relationnelle, les **clés** servent à identifier et relier les lignes des tables, un peu comme des numéros sur les boîtes d’un entrepôt.
 
-### Clé primaire (Primary Key)
+Une **clé primaire** (Primary Key) est un identifiant unique pour chaque ligne d’une table : elle ne peut pas être vide et deux lignes ne peuvent pas avoir la même valeur. On peut la comparer à un **numéro de carte d’identité** ou à un **numéro de dossier patient** : grâce à lui, on peut retrouver précisément une personne dans la base. Par exemple, `student_id` dans une table `students` ou `id_client` dans une table `clients`.
 
-- Identifiant unique, non nul, pour chaque ligne.
-- Métaphore : numéro de carte d’identité, numéro de dossier patient.
-
-### Clé étrangère (Foreign Key)
-
-- Colonne qui “pointe” vers la clé primaire d’une autre table.
-- Métaphore : **numéro de client** écrit sur une **facture** pour savoir à qui elle appartient. [file:1]
-
-Schéma d’exemple :
-- Table `CLIENT` : `id_client` (PK), `nom`, `adresse`, ...
-- Table `COMMANDE` : `id_commande` (PK), `date`, `montant`, `id_client` (FK vers CLIENT.id_client).
+Une **clé étrangère** (Foreign Key) est une colonne qui fait référence à la clé primaire d’une autre table. C’est le lien entre deux tables, comme un **numéro de client écrit sur une facture** pour savoir à qui elle appartient. Par exemple, dans une table `commandes`, la colonne `id_client` est une clé étrangère pointant vers `clients.id_client`. Les clés étrangères permettent de garantir que les relations restent cohérentes : on ne peut pas créer une commande pour un client qui n’existe pas.
 
 ---
 
 ## 8. G. Propriétés ACID
 
-Métaphore : **contrat pour une transaction bancaire**.
+Les propriétés **ACID** décrivent les garanties qu’un SGBD offre pour les **transactions**, c’est‑à‑dire des groupes d’opérations à exécuter comme un tout (par exemple un virement bancaire : débiter un compte et en créditer un autre).  On peut voir ces propriétés comme un **contrat de fiabilité** entre la base et l’application.
 
-- **Atomicité** : tout ou rien. Un virement ne fait pas “débit sans crédit”.
-- **Cohérence** : les règles sont respectées (pas de solde impossible, contraintes toujours vraies).
-- **Isolation** : les transactions ne se gênent pas, comme si chaque client avait un guichet dédié.
-- **Durabilité** : une fois validée, la transaction est **gravée**, même en cas de coupure de courant.
+- **Atomicité** : “tout ou rien”. Soit toutes les opérations de la transaction réussissent, soit aucune n’est appliquée. Par exemple, un virement ne doit jamais débiter un compte sans créditer l’autre.  
+- **Cohérence** : la transaction fait passer la base d’un état valide à un autre état valide, en respectant toutes les règles (contraintes de clés, règles métiers, etc.).  
+- **Isolation** : plusieurs transactions peuvent s’exécuter en parallèle sans se perturber. C’est comme si chaque client avait un guichet bancaire séparé, même s’ils sont servis en même temps.  
+- **Durabilité** : une fois la transaction validée (committed), les changements sont définitivement enregistrés, même en cas de panne ou de coupure de courant.  
+
+Grâce à ACID, les bases relationnelles peuvent gérer en toute sécurité des opérations critiques comme les paiements, les réservations ou la gestion de stocks.
 
 ---
 
 ## 9. H. Méthodes Merise et UML
 
-Idée générale : **dessiner avant de construire**, comme un architecte de maison. [file:1]
+Avant de construire une base de données ou une application, il est utile de **dessiner** le système : quelles données, quels acteurs, quels traitements, quels liens. C’est le rôle de méthodes comme **Merise** et de langages de modélisation comme **UML**. On peut les comparer aux **plans d’architecte** d’une maison : on ne commence pas à construire sans avoir des schémas.
 
-### Merise
+### 9.1 Merise
 
-- Méthode historique très utilisée en France, centrée sur les données et les traitements.
-- Métaphore : plans d’architecte en plusieurs niveaux :
-  - Plan conceptuel (MCD : quelles entités, quelles relations ?).
-  - Plan logique (MLD : tables, clés, cardinalités).
-  - Plan physique (implémentation dans un SGBD concret).
+**Merise** est une méthode de conception de systèmes d’information, très utilisée en France. Elle propose de décomposer la réflexion en plusieurs niveaux :  
+- Niveau **conceptuel** : par exemple le **MCD** (Modèle Conceptuel de Données), où l’on identifie les entités (Client, Commande, Produit) et les relations entre elles.  
+- Niveau **logique** : transformation en tables, clés primaires, clés étrangères (MLD : Modèle Logique de Données).  
+- Niveau **physique** : implémentation concrète dans un SGBD donné (types de colonnes, index, etc.).  
 
-### UML
+On peut comparer cela à un architecte qui fait d’abord un plan général des pièces, puis un plan détaillé avec les matériaux, puis un plan d’exécution pour le chantier.
 
-- UML : Unified Modeling Language, langage de modélisation orienté objet.
-- Métaphore : **story-board d’un film** avec plusieurs types de schémas :
-  - Diagramme de cas d’utilisation (qui fait quoi ?).
-  - Diagramme de classes (quelles “pièces” du système ?).
-  - Diagramme de séquence (dans quel ordre ?).
+### 9.2 UML
 
----
+**UML** (Unified Modeling Language) est un langage de modélisation orienté objet, utilisé pour représenter la structure et le comportement d’un système logiciel. On peut le voir comme un **story-board** de film, avec différents types de diagrammes pour raconter le système sous plusieurs angles :  
+- Diagrammes de **cas d’utilisation** : quels acteurs (utilisateurs, systèmes) et quelles fonctionnalités.  
+- Diagrammes de **classes** : quelles “classes” (objets) et quelles relations (héritage, composition…).  
+- Diagrammes de **séquence** : dans quel ordre les messages sont échangés entre les objets.  
 
-## 10. I. SQL : langage, commandes et jointures
-
-Métaphore : **langue pour parler au SGBD**.
-
-### Définition
-
-- SQL = Structured Query Language.
-- Langage standard pour interagir avec les bases de données relationnelles : lire, ajouter, modifier, supprimer, créer des tables. [file:1]
-
-### Commandes principales
-
-- `SELECT` : lire des données (“je lis”).
-- `INSERT` : ajouter une nouvelle ligne (“j’ajoute”).
-- `UPDATE` : modifier une ligne existante (“je modifie”).
-- `DELETE` : supprimer une ligne (“je supprime”).
-- `CREATE`, `ALTER`, `DROP` : créer, modifier, supprimer la structure (tables, bases).
-
-### Jointures (JOIN)
-
-Métaphore : **relier deux tableaux Excel par une colonne commune**.
-
-- `INNER JOIN` : garde seulement les lignes qui existent dans les deux tables (intersection).
-- `LEFT JOIN` : garde tout de la table de gauche, et les correspondances à droite (ou NULL sinon).
-- `RIGHT JOIN` : symétrique de LEFT (garde tout de la table de droite).
-- `FULL OUTER JOIN` : garde tout des deux côtés quand c’est disponible.
+UML est très utilisé en conception logicielle pour faciliter la communication entre développeurs, architectes et parties prenantes non techniques.
 
 ---
 
-## 11. J. Expliquer à un public non initié
+## 10. I. Le langage SQL, commandes et jointures
 
-Rappel des contraintes pédagogiques du projet : [file:1]
+Le **SQL** (Structured Query Language) est le langage standard pour interagir avec une base de données relationnelle. C’est un peu la **langue commune** utilisée pour parler au SGBD : on l’utilise pour créer les tables, ajouter des données, les lire, les modifier ou les supprimer.
 
-- Utiliser des métaphores simples et des exemples du quotidien (bibliothèque, cuisine, banque, maison, etc.).
-- Ajouter des petits schémas visuels pour chaque grande notion (tables reliées, lac/entrepôt, clés, transactions).
-- Éviter le jargon non expliqué : chaque terme technique important doit apparaître dans le **lexique** ci‑dessous.
+### 10.1 Commandes SQL les plus courantes
 
+- `SELECT` : lire des données (ex : `SELECT * FROM students` pour afficher tous les élèves).  
+- `INSERT` : ajouter une nouvelle ligne (ex : `INSERT INTO students (first_name, age) VALUES ('Alice', 22)` ).  
+- `UPDATE` : modifier des données existantes (ex : changer la note d’un élève).  
+- `DELETE` : supprimer une ou plusieurs lignes.  
+- `CREATE` / `ALTER` / `DROP` : créer, modifier ou supprimer des tables et des bases.  
+
+Ces commandes permettent de construire tout un “dialogue” avec la base : poser des questions (requêtes), faire des mises à jour, gérer la structure.
+
+### 10.2 Les jointures (JOIN)
+
+Les **jointures** servent à combiner plusieurs tables en une seule vue logique, en reliant les lignes grâce à des colonnes communes (souvent des clés). On peut les comparer au fait de **relier deux tableaux Excel** par une colonne partagée, par exemple un identifiant de client.
+
+- **INNER JOIN** : ne garde que les lignes qui ont une correspondance dans les deux tables (intersection).  
+- **LEFT JOIN** : garde toutes les lignes de la table de gauche, et les données correspondantes de la table de droite quand elles existent (sinon, valeurs nulles).  
+- **RIGHT JOIN** : symétrique de LEFT JOIN (plus rare en pratique, selon le SGBD).  
+- **FULL OUTER JOIN** : garde tout des deux côtés, quand c’est disponible.  
+
+Grâce aux jointures, on peut, par exemple, afficher pour chaque commande le nom du client, ou pour chaque employé le nom de son département, sans dupliquer les informations dans une seule table.
 ---
 
-## 12. Lexique simplifié
+## 11. Lexique simplifié (pour débutants)
 
-- **Donnée** : fait brut, comme un chiffre ou un mot, qui décrit quelque chose.
-- **Information** : ensemble de données organisées qui répond à une question.
-- **Base de données** : endroit organisé où l’on stocke des données (logiciel + fichiers).
-- **SGBD** : logiciel qui permet de créer, gérer et interroger une base de données.
-- **Table** : tableau de lignes et de colonnes dans une base de données.
-- **Enregistrement (ligne)** : une “fiche” complète dans une table, par exemple un client.
-- **Champ (colonne)** : un type d’information, par exemple “âge” ou “ville”.
-- **Clé primaire** : identifiant unique qui distingue chaque ligne d’une table.
-- **Clé étrangère** : colonne qui pointe vers la clé primaire d’une autre table.
-- **Relation** : lien entre deux tables basé sur une clé.
-- **Data Lake** : grand stockage de données brutes de tous types.
-- **Data Warehouse** : entrepôt de données structurées, nettoyées, prêtes pour l’analyse.
-- **Lakehouse** : solution qui combine lac de données et entrepôt dans une même plateforme.
-- **SQL** : langage utilisé pour parler à une base de données relationnelle.
-- **Requête** : question posée à la base de données avec SQL.
-- **Jointure (JOIN)** : opération qui permet de relier plusieurs tables via des colonnes communes.
-- **Transaction** : groupe d’opérations exécutées comme un tout (tout réussir ou tout annuler).
-- **ACID** : ensemble de propriétés qui garantissent des transactions fiables (Atomicité, Cohérence, Isolation, Durabilité).
-- **Merise** : méthode pour modéliser les données et traitements d’un système d’information.
-- **UML** : langage graphique pour décrire la structure et le comportement des systèmes.
-- **NoSQL** : famille de bases de données non relationnelles, plus flexibles, adaptées à de gros volumes.
-
+- **Donnée** : fait brut qui décrit quelque chose (un chiffre, un mot, une date, une position GPS, une image, etc.). 
+- **Information** : ensemble de données organisées qui répond à une question (ex : “Alice a 22 ans et habite Marseille”).  
+- **Base de données** : endroit organisé (logique) où l’on stocke des données pour pouvoir les retrouver facilement, comme une bibliothèque pour les livres.
+- **SGBD (Système de Gestion de Bases de Données)** : logiciel qui gère une base de données (création des tables, ajout, lecture, modification, suppression des données). 
+- **Table** : structure en lignes et colonnes dans une base de données, comparable à un tableau Excel.  
+- **Enregistrement / Ligne** : une “fiche” complète dans une table (ex : un client, un élève, une commande).  
+- **Champ / Colonne** : un type d’information dans une table (ex : “nom”, “prénom”, “âge”).  
+- **Clé primaire (Primary Key)** : identifiant unique d’une ligne dans une table (ex : `id_client`).
+- **Clé étrangère (Foreign Key)** : colonne qui fait référence à la clé primaire d’une autre table, pour créer un lien (ex : `id_client` dans la table `commandes`).
+- **Relation** : lien logique entre deux tables basé sur des clés (ex : un client a plusieurs commandes).  
+- **Transaction** : groupe d’opérations exécutées comme un tout (tout réussir ou tout annuler, comme un virement bancaire). 
+- **ACID** : ensemble de propriétés qui garantissent la fiabilité des transactions (Atomicité, Cohérence, Isolation, Durabilité). 
+- **Data Lake** : grand “lac” de données brutes où l’on verse des données de tous types sans les structurer immédiatement.  
+- **Data Warehouse** : “entrepôt de données” structuré et nettoyé, optimisé pour l’analyse et les tableaux de bord.  
+- **Lakehouse** : architecture combinant Data Lake et Data Warehouse dans une même plateforme.  
+- **SQL (Structured Query Language)** : langage utilisé pour communiquer avec une base de données relationnelle (lire, ajouter, modifier, supprimer des données, créer des tables). 
+- **Requête** : instruction SQL qui pose une question à la base ou lui demande une action (ex : `SELECT * FROM world`).  
+- **Jointure (JOIN)** : opération SQL qui permet de combiner plusieurs tables en fonction d’une colonne commune (souvent une clé).  
+- **Base relationnelle** : base qui organise les données en tables reliées entre elles par des clés primaires / étrangères.
+- **Base non relationnelle (NoSQL)** : base qui ne suit pas strictement le modèle des tables, souvent plus flexible (documents JSON, graphes, clé‑valeur, etc.).
+- **Merise** : méthode de conception de systèmes d’information, structurée en modèles conceptuel, logique et physique.
+- **UML (Unified Modeling Language)** : langage de modélisation graphique pour représenter la structure et le fonctionnement d’un système logiciel.  
